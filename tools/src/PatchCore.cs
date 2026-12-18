@@ -198,7 +198,7 @@ namespace DE
 
         // ---- trasformazioni in memoria ----
 
-        byte[] PatchLockit(byte[] original, Payload p, out List<TypeNode> languageSourceNodes)
+        internal byte[] PatchLockit(byte[] original, Payload p, out List<TypeNode> languageSourceNodes)
         {
             Bundle b = Bundle.Load(original);
             BundleNode node = b.FindSerialized();
@@ -236,7 +236,7 @@ namespace DE
             return result;
         }
 
-        byte[] PatchResources(byte[] original, Payload p, List<TypeNode> lsNodes)
+        internal byte[] PatchResources(byte[] original, Payload p, List<TypeNode> lsNodes)
         {
             SerializedFile sf = SerializedFile.Load(original);
             bool big = sf.Endian != 0;

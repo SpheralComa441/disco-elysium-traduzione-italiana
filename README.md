@@ -1,7 +1,7 @@
 # Disco Elysium – The Final Cut · Traduzione italiana 2.2.1
 
-Traduzione italiana completa di **Disco Elysium – The Final Cut** (Windows), con installatore automatico
-che trova il gioco, salva i file originali e permette di ripristinarli in qualsiasi momento.
+Traduzione italiana completa di **Disco Elysium – The Final Cut**. Su Windows l'installatore automatico
+trova il gioco, salva i file originali e permette di ripristinarli in qualsiasi momento.
 
 È il completamento e la revisione della traduzione di **giovix93**, convertita da **Gianxs**
 ([Nexus Mods #26](https://www.nexusmods.com/discoelysium/mods/26)), con le correzioni della comunità.
@@ -17,6 +17,7 @@ Non serve BepInEx.
 Scarica l'archivio `DiscoElysium_Traduzione_ITA_v2.2.1_cmd.zip` dalla pagina
 **[Releases](../../releases/latest)**. Su Linux e Steam Deck serve invece
 `DiscoElysium_Traduzione_ITA_v2.2.1_file_pronti_Steam.zip` (vedi [Linux e Steam Deck](#linux-e-steam-deck)).
+Per la versione nativa Mac, usa lo ZIP `_cmd.zip` con lo [script macOS](#macos-versione-nativa).
 
 L'archivio non contiene programmi già compilati: `Installa.cmd` compila sul momento il codice C# della
 cartella `sorgenti` con il compilatore incluso in Windows e apre la finestra di installazione.
@@ -58,7 +59,7 @@ Installa.cmd /installa [/cartella "percorso del gioco"] [/log file.txt]
 Installa.cmd /rimuovi  [/cartella "percorso del gioco"]
 ```
 
-### Requisiti
+### Requisiti dell'installatore Windows
 
 Disco Elysium – The Final Cut per Windows, Windows 10 o 11.
 
@@ -73,6 +74,27 @@ dei file* di Steam.
 
 I file valgono solo per la build di Steam indicata nel `LEGGIMI.txt`: con GOG, Epic o Game Pass, o dopo un
 aggiornamento del gioco, possono non corrispondere. L'archivio viene prodotto da `costruisci.ps1`.
+
+### macOS (versione nativa)
+
+Servono la versione Steam nativa del gioco, i sorgenti di questo repository, lo ZIP della traduzione
+`_cmd.zip` e [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0). Dalla cartella del repository, esegui
+
+```sh
+bash tools/macos/installa.sh "$HOME/Downloads/DiscoElysium_Traduzione_ITA_v2.2.1_cmd.zip"
+```
+
+Lo script genera i file a partire dagli asset Mac e crea `Disco Elysium ITA.app` in Download.
+Su APFS, i file identici della copia originale e di quella tradotta condividono lo spazio su disco.
+Apri la copia da Finder e scegli **Italiano** nelle opzioni di lingua.
+Se usi una libreria Steam in un altro percorso, passa il percorso di `disco.app` come secondo argomento.
+Puoi indicare il percorso di una nuova copia come terzo argomento.
+
+Il collaudo ha usato la build Steam macOS `26155564` su Apple Silicon. Dialoghi, menu e scheda
+personaggio sono stati verificati sui file prodotti. La versione testuale è stata provata in gioco.
+I due bundle di immagini sono stati verificati rileggendo gli asset generati. Resta da provarli in gioco
+in entrambe le modalità di visualizzazione. L'avvio diretto del prototipo ha segnalato un errore
+di inizializzazione di Steamworks.
 
 ## Novità della versione 2.2.1
 
@@ -131,7 +153,7 @@ Nella 2.0: 1.108 stringhe corrette o nuove su 78.909 (480 di interfaccia, 628 di
 - Le correzioni della 2.1 e della 2.2 sono state controllate in automatico e a campione, non ancora tutte in gioco.
 - In modalità font dislessia i pulsanti illustrati sono in italiano ma con il carattere normale.
 - Il font secondario *CoreSansES* non ha la lettera "ò": dove è usato, il gioco la prende da un font di riserva.
-- L'installatore funziona solo su Windows; su Linux e Steam Deck ci sono i file pronti per la versione Steam.
+- L'installatore grafico è per Windows. Su macOS si usa lo script nativo. Per Linux e Steam Deck ci sono i file pronti.
 
 Segnalazioni di errori e proposte di correzione sono benvenute nella sezione **Issues**:
 indica la frase sbagliata (o la sua chiave, vedi sotto) e la correzione proposta.
@@ -154,6 +176,7 @@ Per molte correzioni conviene una **pull request** con un file in `traduzione/re
 | `tools/src/PatchCore.cs` | Motore della patch: installazione, backup, ripristino. |
 | `tools/src/{Loc,Qa,Build,DeTool}.cs` | Strumenti di analisi, controlli automatici, costruzione dei dati. |
 | `tools/patcher/Patcher.cs` | Finestra del programma e ricerca della cartella del gioco. |
+| `tools/macos/` | Generazione degli asset e creazione di una copia tradotta della versione Mac. |
 | `tools/ps/*.ps1` | Collaudi automatici su una copia dei file del gioco (installa, confronta, ripristina). |
 | `pubblicazione/senza_exe/` | `Installa.cmd`, `Installa.ps1` e `LEGGIMI.txt` dell'archivio distribuito. |
 | `pubblicazione/file_pronti/` | Modello del `LEGGIMI.txt` dell'archivio di file pronti per la versione Steam. |
