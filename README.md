@@ -77,6 +77,8 @@ aggiornamento del gioco, possono non corrispondere. L'archivio viene prodotto da
 
 ### macOS (versione nativa)
 
+Il supporto macOS è sperimentale.
+
 Servono la versione Steam nativa del gioco, i sorgenti di questo repository, lo ZIP della traduzione
 `_cmd.zip` e [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0). Dalla cartella del repository, esegui
 
@@ -89,6 +91,11 @@ Su APFS, i file identici della copia originale e di quella tradotta condividono 
 Apri la copia da Finder e scegli **Italiano** nelle opzioni di lingua.
 Se usi una libreria Steam in un altro percorso, passa il percorso di `disco.app` come secondo argomento.
 Puoi indicare il percorso di una nuova copia come terzo argomento.
+
+- **Disinstallazione:** chiudi il gioco e sposta nel Cestino l'app tradotta, di solito
+  `Disco Elysium ITA.app` in Download.
+- **Aggiornamento:** rimuovi l'app tradotta come sopra e rilancia lo script con lo ZIP `_cmd.zip`
+  della versione della traduzione che vuoi installare. Indica sempre la copia originale di Steam come sorgente.
 
 Il collaudo ha usato la build Steam macOS `26155564` su Apple Silicon. Dialoghi, menu e scheda
 personaggio sono stati verificati sui file prodotti. La versione testuale è stata provata in gioco.

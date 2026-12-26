@@ -69,14 +69,25 @@ internal static class ImageBundles
             ids.Add(item.PathID, next++);
         }
 
-        var types = items.Select(item => item.TypeID).Distinct().ToArray();
         int originalTypeCount = mac.Types.Count;
-        var typeIds = types.Select((id, index) => (id, index)).ToDictionary(x => x.id, x => originalTypeCount + x.index);
-        foreach (int typeId in types)
+        var typeRecords = Enumerable.Range(0, originalTypeCount).Select(id => (File: mac, Id: id)).ToList();
+        var addedTypes = new List<int>();
+        var typeIds = new Dictionary<int, int>();
+        foreach (int typeId in items.Select(item => item.TypeID).Distinct())
         {
             if (italian.Types[typeId].TypeDeps is { Length: > 0 })
                 throw new InvalidDataException("Dipendenze dei tipi grafici inattese.");
-            mac.Types.Add(italian.Types[typeId]);
+
+            int targetType = typeRecords.FindIndex(record =>
+                TypeRecord(italian, typeId).SequenceEqual(TypeRecord(record.File, record.Id)));
+            if (targetType < 0)
+            {
+                targetType = typeRecords.Count;
+                typeRecords.Add((italian, typeId));
+                addedTypes.Add(typeId);
+                mac.Types.Add(italian.Types[typeId]);
+            }
+            typeIds.Add(typeId, targetType);
         }
 
         // Il bundle per dislessia usa una cartella diversa. Il nome del file e la classe identificano
@@ -132,15 +143,19 @@ internal static class ImageBundles
             mac.Objects.Add(imported);
         }
 
-        macNode.Data = Save(mac, italian, types, originalTypeCount);
+        macNode.Data = Save(mac, italian, addedTypes, originalTypeCount);
         byte[] bytes = bundle.SavePlain();
         var check = SerializedFile.Load(Bundle.Load(bytes).FindSerialized().Data);
         var checkIndex = (OMap)check.Read(check.Find(macRoot.PathID));
-        if (check.Platform != mac.Platform || check.Objects.Count != mac.Objects.Count ||
+        if (check.Platform != mac.Platform || check.Types.Count != typeRecords.Count ||
+            typeRecords.Where((record, id) => !TypeRecord(check, id).SequenceEqual(TypeRecord(record.File, record.Id))).Any() ||
+            !check.Objects.Select(item => (item.PathID, item.TypeID))
+                .SequenceEqual(mac.Objects.OrderBy(item => item.PathID).Select(item => (item.PathID, item.TypeID))) ||
             !checkIndex.L("m_Container").Cast<OMap>().Select(entry => AssetKey(check, entry))
                 .SequenceEqual(macEntries.Cast<OMap>().Select(entry => AssetKey(mac, entry))))
             throw new InvalidDataException("Verifica del bundle grafico generato fallita.");
         Console.WriteLine($"  {macIndex.S("m_AssetBundleName")}: {replaced} riferimenti tradotti, {macEntries.Count - replaced} riferimenti Mac conservati");
+        Console.WriteLine($"    Tipi grafici: {typeIds.Count - addedTypes.Count} riusati, {addedTypes.Count} aggiunti");
         return bytes;
     }
 
@@ -177,7 +192,13 @@ internal static class ImageBundles
             RemapPointers(fields[field], ids);
     }
 
-    private static byte[] Save(SerializedFile file, SerializedFile source, int[] importedTypes, int originalTypes)
+    private static ReadOnlySpan<byte> TypeRecord(SerializedFile file, int id)
+    {
+        int start = file.TypeRecordPositions[id];
+        return file.Raw.AsSpan(start, file.TypeRecordPositions[id + 1] - start);
+    }
+
+    private static byte[] Save(SerializedFile file, SerializedFile source, List<int> addedTypes, int originalTypes)
     {
         // Ricostruisce le tabelle preservando i metadati Mac estranei agli oggetti importati.
         var meta = new BinWriter(file.Endian != 0);
@@ -185,11 +206,8 @@ internal static class ImageBundles
         meta.S.Write(file.Raw, 0, file.TypeTablePos);
         meta.I32(file.Types.Count);
         meta.S.Write(file.Raw, file.TypeTablePos + 4, file.TypeRecordPositions[originalTypes] - file.TypeTablePos - 4);
-        foreach (int id in importedTypes)
-        {
-            int start = source.TypeRecordPositions[id];
-            meta.S.Write(source.Raw, start, source.TypeRecordPositions[id + 1] - start);
-        }
+        foreach (int id in addedTypes)
+            meta.S.Write(TypeRecord(source, id));
         meta.I32(file.Objects.Count);
         foreach (SObject item in file.Objects.OrderBy(item => item.PathID))
         {
