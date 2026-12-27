@@ -488,6 +488,8 @@ namespace DE
         public List<SObject> Objects = new List<SObject>();
         public List<SExternal> Externals = new List<SExternal>();
         public int ObjTablePos, ObjTableEnd, HeaderEnd, MetaEnd;
+        public int TypeTablePos;
+        public List<int> TypeRecordPositions = new List<int>();
 
         static string commonBlob;
         static readonly string[] CommonStrings = new string[] {
@@ -569,8 +571,14 @@ namespace DE
             f.HeaderEnd = r.P;
             r.Big = f.Endian != 0;
             f.UnityVersion = r.CStr(); f.Platform = r.I32(); f.EnableTypeTree = r.U8() != 0;
+            f.TypeTablePos = r.P;
             int tc = r.I32();
-            for (int i = 0; i < tc; i++) f.Types.Add(f.ReadType(r, false));
+            for (int i = 0; i < tc; i++)
+            {
+                f.TypeRecordPositions.Add(r.P);
+                f.Types.Add(f.ReadType(r, false));
+            }
+            f.TypeRecordPositions.Add(r.P);
             f.ObjTablePos = r.P;
             int oc = r.I32();
             for (int i = 0; i < oc; i++)
