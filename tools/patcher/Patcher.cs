@@ -20,8 +20,8 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Disco Elysium - Traduzione italiana")]
 [assembly: AssemblyCompany("Traduzione amatoriale: giovix93, Gianxs e contributori")]
 [assembly: AssemblyCopyright("Mod gratuita, non affiliata a ZA/UM")]
-[assembly: AssemblyVersion("2.2.1.0")]
-[assembly: AssemblyFileVersion("2.2.1.0")]
+[assembly: AssemblyVersion("2.2.2.0")]
+[assembly: AssemblyFileVersion("2.2.2.0")]
 
 namespace DE
 {

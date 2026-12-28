@@ -1,4 +1,4 @@
-# Disco Elysium – The Final Cut · Traduzione italiana 2.2.1
+# Disco Elysium – The Final Cut · Traduzione italiana 2.2.2
 
 Traduzione italiana completa di **Disco Elysium – The Final Cut** (Windows), con installatore automatico
 che trova il gioco, salva i file originali e permette di ripristinarli in qualsiasi momento.
@@ -14,9 +14,9 @@ Non serve BepInEx.
 
 ## Download
 
-Scarica l'archivio `DiscoElysium_Traduzione_ITA_v2.2.1_cmd.zip` dalla pagina
+Scarica l'archivio `DiscoElysium_Traduzione_ITA_v2.2.2_cmd.zip` dalla pagina
 **[Releases](../../releases/latest)**. Su Linux e Steam Deck serve invece
-`DiscoElysium_Traduzione_ITA_v2.2.1_file_pronti_Steam.zip` (vedi [Linux e Steam Deck](#linux-e-steam-deck)).
+`DiscoElysium_Traduzione_ITA_v2.2.2_file_pronti_Steam.zip` (vedi [Linux e Steam Deck](#linux-e-steam-deck)).
 
 L'archivio non contiene programmi già compilati: `Installa.cmd` compila sul momento il codice C# della
 cartella `sorgenti` con il compilatore incluso in Windows e apre la finestra di installazione.
@@ -40,7 +40,7 @@ Chiunque può quindi leggere cosa fa il programma prima di avviarlo.
 **Dopo un aggiornamento del gioco** o una *verifica integrità dei file* di Steam i testi possono tornare in
 spagnolo: basta riavviare `Installa.cmd` e premere di nuovo *Installa traduzione*.
 
-**Da una versione precedente:** avvia `Installa.cmd` della nuova versione e premi *Aggiorna alla versione 2.2.1*.
+**Da una versione precedente:** avvia `Installa.cmd` della nuova versione e premi *Aggiorna alla versione 2.2.2*.
 Non serve rimuovere prima quella vecchia.
 
 **Rimozione:** avvia `Installa.cmd` e premi *Ripristina file originali*. I file del gioco tornano identici a prima.
@@ -71,8 +71,20 @@ SHA-256 per controllare prima, con `sha256sum -c originali.sha256`, che la propr
 Le istruzioni sono nel `LEGGIMI.txt` dell'archivio. Per rimuovere la traduzione basta la *verifica integrità
 dei file* di Steam.
 
-I file valgono solo per la build di Steam indicata nel `LEGGIMI.txt`: con GOG, Epic o Game Pass, o dopo un
-aggiornamento del gioco, possono non corrispondere. L'archivio viene prodotto da `costruisci.ps1`.
+I file valgono solo per la build di Steam indicata nel `LEGGIMI.txt` (per la 2.2.2 la 26155564, del 17/12/2026):
+con GOG, Epic o Game Pass, o dopo un aggiornamento del gioco, possono non corrispondere. Il controllo delle
+impronte va quindi fatto sempre: con i file di un'altra build il gioco si apre in italiano, ma può bloccarsi o
+non caricare i salvataggi. In quel caso basta la *verifica integrità dei file* di Steam, che non tocca i
+salvataggi. L'archivio viene prodotto da `costruisci.ps1`.
+
+## Novità della versione 2.2.2
+
+- **File pronti per Linux e Steam Deck rifatti per la build di Steam 26155564** (17/12/2026). Quelli della 2.2.1
+  erano fatti per la build 23980936: sulla nuova, 105 oggetti di `resources.assets` (tra cui scheda del personaggio
+  e inventario) si agganciavano allo script sbagliato, e il gioco poteva non caricare i salvataggi.
+- `costruisci.ps1` si ferma se il gioco è stato aggiornato dopo l'installazione della traduzione, invece di usare
+  gli originali della build precedente. Problema trovato e corretto da [kdpkke](https://github.com/kdpkke).
+- I testi sono quelli della 2.2 e l'installatore per Windows non cambia: funziona anche sulla build nuova.
 
 ## Novità della versione 2.2.1
 
@@ -180,7 +192,7 @@ Prerequisiti:
   È la fonte del testo di partenza e delle immagini dei pulsanti.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File costruisci.ps1 -GameDir "C:\percorso\Disco Elysium" -Versione 2.2.1
+powershell -ExecutionPolicy Bypass -File costruisci.ps1 -GameDir "C:\percorso\Disco Elysium" -Versione 2.2.2
 ```
 
 Lo script produce in `pubblicazione/` l'archivio con l'exe, quello senza exe
