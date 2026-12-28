@@ -4,7 +4,7 @@
 #   .\costruisci.ps1 -GameDir "X:\...\Disco Elysium" -Versione "2.1"
 param(
     [string]$GameDir = 'D:\SteamLibrary\steamapps\common\Disco Elysium',
-    [string]$Versione = '2.2.1'
+    [string]$Versione = '2.2.2'
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -19,9 +19,16 @@ function Esegui { & $detool @args; if ($LASTEXITCODE -ne 0) { throw "detool $($a
 Passo 'Compilazione degli strumenti'
 & (Join-Path $root 'tools\build.ps1')
 
-# Se la traduzione e' gia' installata, i file originali del gioco sono nella sua cartella di backup
+# Se la traduzione e' gia' installata, i file originali del gioco sono nella sua cartella di backup. La copia vale solo
+# se i file del gioco sono ancora quelli scritti dal patcher (impronte in stato.txt): dopo un aggiornamento e' di un'altra build.
 $orig = $GameDir
-if (Test-Path (Join-Path $GameDir "_backup_traduzione_ITA\$win\lockits\spanish")) { $orig = Join-Path $GameDir '_backup_traduzione_ITA' }
+$copia = Join-Path $GameDir '_backup_traduzione_ITA'
+if (Test-Path (Join-Path $copia 'stato.txt')) {
+    $voci = @(Get-Content (Join-Path $copia 'stato.txt') -Encoding UTF8 | Where-Object { $_ -notlike '@*' })
+    $tradotte = @($voci | Where-Object { $rel, $sha = $_ -split "`t"; (Get-FileHash (Join-Path $GameDir $rel)).Hash -eq $sha })
+    if ($tradotte.Count -eq $voci.Count) { $orig = $copia }
+    elseif ($tradotte.Count -gt 0) { throw "Il gioco e' cambiato dopo l'installazione della traduzione: gli originali in _backup_traduzione_ITA possono essere di un'altra build. Reinstalla la traduzione con il patcher e riprova." }
+}
 if (-not (Test-Path (Join-Path $orig "$win\lockits\spanish"))) { throw "Disco Elysium non trovato in: $GameDir (usa -GameDir)" }
 New-Item -ItemType Directory -Force (Join-Path $root 'work'), (Join-Path $root 'build') | Out-Null
 

@@ -10,9 +10,10 @@ ATTENZIONE
   I file sono stati prodotti dall'installatore sulla versione Steam del gioco
   (build {BUILD}) e valgono solo per quella. Con GOG, Epic o Game Pass, o dopo un
   aggiornamento del gioco, possono non corrispondere: in quel caso il gioco potrebbe
-  non partire. Prima di copiarli conviene fare il controllo qui sotto.
+  non partire o non caricare piu' i salvataggi. Prima di copiarli fai sempre il
+  controllo qui sotto.
 
-CONTROLLO DELLA VERSIONE (consigliato)
+CONTROLLO DELLA VERSIONE (necessario)
   Apri un terminale nella cartella del gioco (vedi sotto come trovarla) ed esegui:
     sha256sum -c "/percorso/di/questa/cartella/originali.sha256"
   Se tutte e quattro le righe finiscono con OK, i tuoi file sono quelli su cui e' stata
@@ -42,9 +43,11 @@ RIMOZIONE
   Verifica l'integrita' dei file di gioco. Steam riscarica i quattro file originali.
 
 DOPO UN AGGIORNAMENTO DEL GIOCO
-  Se i testi tornano in spagnolo, l'aggiornamento ha sostituito i file. Rifai il controllo
-  della versione prima di ricopiarli: se non passa, aspetta una versione aggiornata di
-  questo pacchetto.
+  L'aggiornamento puo' sostituire solo una parte dei file: per esempio i testi restano in
+  italiano, ma skill, pulsanti e nome della lingua tornano in spagnolo. Non ricopiare subito
+  questi file: ripristina prima gli originali (vedi RIMOZIONE) e rifai il controllo della
+  versione. Se non passa, aspetta una versione aggiornata di questo pacchetto.
+  Se li hai gia' copiati e i salvataggi non si caricano, ripristina gli originali.
 
 CONTENUTO DELL'ARCHIVIO
   disco_Data/resources.assets                                   etichette delle skill, nome della lingua
